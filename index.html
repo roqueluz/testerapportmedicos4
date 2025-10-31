@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Habilidades em Atendimento Clínico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <i class="fas fa-user-md header-icon"></i>
+                <h1>Teste de Avaliação de Habilidades em Atendimento Clínico</h1>
+                <p class="subtitle">Avalie suas competências de Rapport, Persuasão e Quebra de Objeções</p>
+            </div>
+        </header>
+
+        <!-- Instruções -->
+        <section id="instructions" class="section instructions">
+            <div class="welcome-hero">
+                <div class="hero-icon-wrapper">
+                    <div class="hero-icon-circle">
+                        <i class="fas fa-user-md hero-icon"></i>
+                    </div>
+                </div>
+                <h2 class="hero-title">Avalie Suas Habilidades</h2>
+                <p class="hero-description">Descubra seu nível de competência em comunicação médico-paciente através de uma avaliação completa e personalizada</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon rapport-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Rapport</h3>
+                    <p>Avalie sua capacidade de criar conexão, empatia e confiança com o paciente</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon persuasion-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Persuasão</h3>
+                    <p>Meça sua habilidade de comunicar benefícios e motivar adesão ao tratamento</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon objection-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Quebra de Objeções</h3>
+                    <p>Teste sua competência em lidar com resistências e preocupações dos pacientes</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-header">
+                    <i class="fas fa-info-circle"></i>
+                    <h3>Como Funciona</h3>
+                </div>
+                <div class="info-content">
+                    <div class="info-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>24 Questões</h4>
+                            <p>Responda perguntas específicas sobre suas habilidades de atendimento</p>
+                        </div>
+                    </div>
+                    <div class="info-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Escala de 1 a 5</h4>
+                            <p>Avalie cada habilidade de "Ruim/Nada" até "Excelente/Domínio Completo"</p>
+                        </div>
+                    </div>
+                    <div class="info-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Resultado Detalhado</h4>
+                            <p>Receba análise completa com classificação e recomendações personalizadas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="levels-preview">
+                <h3 class="levels-title">Níveis de Classificação</h3>
+                <div class="levels-grid">
+                    <div class="level-preview level-weak-preview">
+                        <div class="level-badge-small">FRACO</div>
+                        <p class="level-range">24-56 pontos</p>
+                        <p class="level-desc">Desenvolvimento Necessário</p>
+                    </div>
+                    <div class="level-preview level-medium-preview">
+                        <div class="level-badge-small">MÉDIO</div>
+                        <p class="level-range">57-88 pontos</p>
+                        <p class="level-desc">Em Desenvolvimento</p>
+                    </div>
+                    <div class="level-preview level-high-preview">
+                        <div class="level-badge-small">HIGH LEVEL</div>
+                        <p class="level-range">89-120 pontos</p>
+                        <p class="level-desc">Excelência</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-section">
+                <button id="startTest" class="btn btn-primary btn-cta">
+                    <i class="fas fa-rocket"></i> Iniciar Avaliação
+                </button>
+                <p class="cta-note"><i class="fas fa-clock"></i> Tempo estimado: 10-15 minutos</p>
+            </div>
+        </section>
+
+        <!-- Formulário de Cadastro -->
+        <section id="registrationForm" class="section registration-section" style="display: none;">
+            <div class="card registration-card">
+                <div class="registration-header">
+                    <i class="fas fa-user-circle"></i>
+                    <h2>Seus Dados</h2>
+                    <p>Para iniciar o teste, precisamos de algumas informações básicas</p>
+                </div>
+
+                <form id="userRegistrationForm" class="user-form">
+                    <div class="form-group">
+                        <label for="userName">
+                            <i class="fas fa-user"></i> Nome Completo <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="userName" 
+                            name="userName" 
+                            placeholder="Digite seu nome completo"
+                            required
+                            minlength="3"
+                        >
+                        <span class="form-hint">Como você gostaria de ser chamado(a)?</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userEmail">
+                            <i class="fas fa-envelope"></i> E-mail <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="email" 
+                            id="userEmail" 
+                            name="userEmail" 
+                            placeholder="seu@email.com"
+                            required
+                        >
+                        <span class="form-hint">Enviaremos seus resultados para este e-mail</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="userPhone">
+                            <i class="fab fa-whatsapp"></i> WhatsApp <span class="required">*</span>
+                        </label>
+                        <input 
+                            type="tel" 
+                            id="userPhone" 
+                            name="userPhone" 
+                            placeholder="(00) 00000-0000"
+                            required
+                            maxlength="15"
+                        >
+                        <span class="form-hint">Formato: (XX) XXXXX-XXXX</span>
+                    </div>
+
+                    <div class="form-privacy">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="privacyConsent" required>
+                            <span>
+                                Concordo em compartilhar meus dados para receber os resultados do teste e comunicações relacionadas
+                                <span class="required">*</span>
+                            </span>
+                        </label>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" id="backToInstructions" class="btn btn-secondary">
+                            <i class="fas fa-arrow-left"></i> Voltar
+                        </button>
+                        <button type="submit" class="btn btn-primary btn-large">
+                            <i class="fas fa-check-circle"></i> Continuar para o Teste
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- Formulário do Teste -->
+        <section id="testForm" class="section test-form" style="display: none;">
+            <form id="questionnaireForm">
+                <div class="progress-bar">
+                    <div id="progressFill" class="progress-fill"></div>
+                </div>
+                <p class="progress-text"><span id="progressText">0% Completo</span></p>
+
+                <!-- RAPPORT (8 questões) -->
+                <div class="category-section">
+                    <h2 class="category-title">
+                        <i class="fas fa-handshake"></i> Rapport
+                        <span class="category-subtitle">Conexão e Empatia com o Paciente</span>
+                    </h2>
+
+                    <div class="question-card">
+                        <p class="question-text">1. Capacidade de estabelecer contato visual adequado e criar conexão inicial com o paciente</p>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="q1" value="1" required>
+                                <span>1 - Ruim/Nada</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q1" value="2">
+                                <span>2 - Regular/Básico</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q1" value="3">
+                                <span>3 - Bom/Intermediário</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q1" value="4">
+                                <span>4 - Muito Bom/Avançado</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q1" value="5">
+                                <span>5 - Excelente/Domínio</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <p class="question-text">2. Habilidade de demonstrar empatia genuína e compreensão das preocupações do paciente</p>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="q2" value="1" required>
+                                <span>1 - Ruim/Nada</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q2" value="2">
+                                <span>2 - Regular/Básico</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q2" value="3">
+                                <span>3 - Bom/Intermediário</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q2" value="4">
+                                <span>4 - Muito Bom/Avançado</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q2" value="5">
+                                <span>5 - Excelente/Domínio</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <p class="question-text">3. Uso de linguagem corporal aberta e acolhedora durante a consulta</p>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="q3" value="1" required>
+                                <span>1 - Ruim/Nada</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q3" value="2">
+                                <span>2 - Regular/Básico</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q3" value="3">
+                                <span>3 - Bom/Intermediário</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q3" value="4">
+                                <span>4 - Muito Bom/Avançado</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q3" value="5">
+                                <span>5 - Excelente/Domínio</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <p class="question-text">4. Prática de escuta ativa, permitindo que o paciente se expresse completamente</p>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="q4" value="1" required>
+                                <span>1 - Ruim/Nada</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q4" value="2">
+                                <span>2 - Regular/Básico</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q4" value="3">
+                                <span>3 - Bom/Intermediário</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q4" value="4">
+                                <span>4 - Muito Bom/Avançado</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q4" value="5">
+                                <span>5 - Excelente/Domínio</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <p class="question-text">5. Capacidade de adaptar o tom de voz e ritmo de fala às características do paciente</p>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="q5" value="1" required>
+                                <span>1 - Ruim/Nada</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q5" value="2">
+                                <span>2 - Regular/Básico</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q5" value="3">
+                                <span>3 - Bom/Intermediário</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q5" value="4">
+                                <span>4 - Muito Bom/Avançado</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q5" value="5">
+                                <span>5 - Excelente/Domínio</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <p class="question-text">6. Uso de perguntas abertas para conhecer melhor o paciente e suas necessidades</p>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="q6" value="1" required>
+                                <span>1 - Ruim/Nada</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q6" value="2">
+                                <span>2 - Regular/Básico</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q6" value="3">
+                                <span>3 - Bom/Intermediário</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q6" value="4">
+                                <span>4 - Muito Bom/Avançado</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q6" value="5">
+                                <span>5 - Excelente/Domínio</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <p class="question-text">7. Habilidade de criar um ambiente seguro e confidencial para o paciente se abrir</p>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="q7" value="1" required>
+                                <span>1 - Ruim/Nada</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q7" value="2">
+                                <span>2 - Regular/Básico</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q7" value="3">
+                                <span>3 - Bom/Intermediário</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q7" value="4">
+                                <span>4 - Muito Bom/Avançado</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q7" value="5">
+                                <span>5 - Excelente/Domínio</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <p class="question-text">8. Capacidade de identificar e espelhar sutilmente padrões de comunicação do paciente</p>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="q8" value="1" required>
+                                <span>1 - Ruim/Nada</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q8" value="2">
+                                <span>2 - Regular/Básico</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q8" value="3">
+                                <span>3 - Bom/Intermediário</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q8" value="4">
+                                <span>4 - Muito Bom/Avançado</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q8" value="5">
+                                <span>5 - Excelente/Domínio</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PERSUASÃO (8 questões) -->
+                <div class="category-section">
+                    <h2 class="category-title">
+                        <i class="fas fa-comments"></i> Persuasão
+                        <span class="category-subtitle">Comunicação de Benefícios e Motivação</span>
+                    </h2>
+
+                    <div class="question-card">
+                        <p class="question-text">9. Habilidade de explicar diagnósticos e tratamentos de forma clara e compreensível</p>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="q9" value="1" required>
+                                <span>1 - Ruim/Nada</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q9" value="2">
+                                <span>2 - Regular/Básico</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q9" value="3">
+                                <span>3 - Bom/Intermediário</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q9" value="4">
+                                <span>4 - Muito Bom/Avançado</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q9" value="5">
+                                <span>5 - Excelente/Domínio</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <p class="question-text">10. Capacidade de apresentar benefícios do tratamento de forma motivadora e convincente</p>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="q10" value="1" required>
+                                <span>1 - Ruim/Nada</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q10" value="2">
+                                <span>2 - Regular/Básico</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q10" value="3">
+                                <span>3 - Bom/Intermediário</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q10" value="4">
+                                <span>4 - Muito Bom/Avançado</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q10" value="5">
+                                <span>5 - Excelente/Domínio</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <p class="question-text">11. Uso de storytelling e casos de sucesso para ilustrar resultados positivos</p>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="q11" value="1" required>
+                                <span>1 - Ruim/Nada</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q11" value="2">
+                                <span>2 - Regular/Básico</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q11" value="3">
+                                <span>3 - Bom/Intermediário</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q11" value="4">
+                                <span>4 - Muito Bom/Avançado</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q11" value="5">
+                                <span>5 - Excelente/Domínio</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <p class="question-text">12. Habilidade de identificar e comunicar os valores do paciente em relação ao tratamento</p>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="q12" value="1" required>
+                                <span>1 - Ruim/Nada</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q12" value="2">
+                                <span>2 - Regular/Básico</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q12" value="3">
+                                <span>3 - Bom/Intermediário</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q12" value="4">
+                                <span>4 - Muito Bom/Avançado</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q12" value="5">
+                                <span>5 - Excelente/Domínio</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <p class="question-text">13. Capacidade de criar senso de urgência apropriado sem alarmar o paciente</p>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="q13" value="1" required>
+                                <span>1 - Ruim/Nada</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q13" value="2">
+                                <span>2 - Regular/Básico</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q13" value="3">
+                                <span>3 - Bom/Intermediário</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q13" value="4">
+                                <span>4 - Muito Bom/Avançado</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q13" value="5">
+                                <span>5 - Excelente/Domínio</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <p class="question-text">14. Uso de evidências científicas e dados para reforçar recomendações</p>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="q14" value="1" required>
+                                <span>1 - Ruim/Nada</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q14" value="2">
+                                <span>2 - Regular/Básico</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q14" value="3">
+                                <span>3 - Bom/Intermediário</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q14" value="4">
+                                <span>4 - Muito Bom/Avançado</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q14" value="5">
+                                <span>5 - Excelente/Domínio</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <p class="question-text">15. Habilidade de personalizar argumentos conforme perfil e motivações do paciente</p>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="q15" value="1" required>
+                                <span>1 - Ruim/Nada</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q15" value="2">
+                                <span>2 - Regular/Básico</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q15" value="3">
+                                <span>3 - Bom/Intermediário</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q15" value="4">
+                                <span>4 - Muito Bom/Avançado</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q15" value="5">
+                                <span>5 - Excelente/Domínio</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <p class="question-text">16. Capacidade de obter compromisso do paciente com o plano de tratamento</p>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="q16" value="1" required>
+                                <span>1 - Ruim/Nada</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q16" value="2">
+                                <span>2 - Regular/Básico</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q16" value="3">
+                                <span>3 - Bom/Intermediário</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q16" value="4">
+                                <span>4 - Muito Bom/Avançado</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q16" value="5">
+                                <span>5 - Excelente/Domínio</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUEBRA DE OBJEÇÕES (8 questões) -->
+                <div class="category-section">
+                    <h2 class="category-title">
+                        <i class="fas fa-shield-alt"></i> Quebra de Objeções
+                        <span class="category-subtitle">Manejo de Resistências e Preocupações</span>
+                    </h2>
+
+                    <div class="question-card">
+                        <p class="question-text">17. Habilidade de identificar precocemente resistências e objeções do paciente</p>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="q17" value="1" required>
+                                <span>1 - Ruim/Nada</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q17" value="2">
+                                <span>2 - Regular/Básico</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q17" value="3">
+                                <span>3 - Bom/Intermediário</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q17" value="4">
+                                <span>4 - Muito Bom/Avançado</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q17" value="5">
+                                <span>5 - Excelente/Domínio</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <p class="question-text">18. Capacidade de ouvir objeções sem defensividade e com genuína curiosidade</p>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="q18" value="1" required>
+                                <span>1 - Ruim/Nada</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q18" value="2">
+                                <span>2 - Regular/Básico</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q18" value="3">
+                                <span>3 - Bom/Intermediário</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q18" value="4">
+                                <span>4 - Muito Bom/Avançado</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q18" value="5">
+                                <span>5 - Excelente/Domínio</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <p class="question-text">19. Uso da técnica "sentir-sentiu-descobriu" para validar e responder objeções</p>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="q19" value="1" required>
+                                <span>1 - Ruim/Nada</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q19" value="2">
+                                <span>2 - Regular/Básico</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q19" value="3">
+                                <span>3 - Bom/Intermediário</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q19" value="4">
+                                <span>4 - Muito Bom/Avançado</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q19" value="5">
+                                <span>5 - Excelente/Domínio</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <p class="question-text">20. Habilidade de reformular objeções negativas em oportunidades de diálogo</p>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="q20" value="1" required>
+                                <span>1 - Ruim/Nada</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q20" value="2">
+                                <span>2 - Regular/Básico</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q20" value="3">
+                                <span>3 - Bom/Intermediário</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q20" value="4">
+                                <span>4 - Muito Bom/Avançado</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q20" value="5">
+                                <span>5 - Excelente/Domínio</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <p class="question-text">21. Capacidade de abordar preocupações financeiras com sensibilidade e alternativas</p>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="q21" value="1" required>
+                                <span>1 - Ruim/Nada</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q21" value="2">
+                                <span>2 - Regular/Básico</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q21" value="3">
+                                <span>3 - Bom/Intermediário</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q21" value="4">
+                                <span>4 - Muito Bom/Avançado</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q21" value="5">
+                                <span>5 - Excelente/Domínio</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <p class="question-text">22. Manejo eficaz de objeções sobre "necessidade de pensar" ou "consultar família"</p>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="q22" value="1" required>
+                                <span>1 - Ruim/Nada</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q22" value="2">
+                                <span>2 - Regular/Básico</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q22" value="3">
+                                <span>3 - Bom/Intermediário</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q22" value="4">
+                                <span>4 - Muito Bom/Avançado</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q22" value="5">
+                                <span>5 - Excelente/Domínio</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <p class="question-text">23. Habilidade de lidar com experiências negativas anteriores do paciente</p>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="q23" value="1" required>
+                                <span>1 - Ruim/Nada</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q23" value="2">
+                                <span>2 - Regular/Básico</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q23" value="3">
+                                <span>3 - Bom/Intermediário</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q23" value="4">
+                                <span>4 - Muito Bom/Avançado</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q23" value="5">
+                                <span>5 - Excelente/Domínio</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="question-card">
+                        <p class="question-text">24. Capacidade de manter paciência e postura profissional diante de objeções repetidas</p>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="q24" value="1" required>
+                                <span>1 - Ruim/Nada</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q24" value="2">
+                                <span>2 - Regular/Básico</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q24" value="3">
+                                <span>3 - Bom/Intermediário</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q24" value="4">
+                                <span>4 - Muito Bom/Avançado</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="q24" value="5">
+                                <span>5 - Excelente/Domínio</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-large">
+                        <i class="fas fa-calculator"></i> Calcular Resultado
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Resultado -->
+        <section id="results" class="section results" style="display: none;">
+            <div class="card result-card">
+                <div class="result-user-info">
+                    <i class="fas fa-user-circle"></i>
+                    <div>
+                        <h3 id="resultUserName"></h3>
+                        <p id="resultUserEmail"></p>
+                    </div>
+                </div>
+                <h2><i class="fas fa-chart-line"></i> Seu Resultado</h2>
+                
+                <div class="score-display">
+                    <div class="total-score">
+                        <span class="score-label">Pontuação Total</span>
+                        <span id="totalScore" class="score-value">0</span>
+                        <span class="score-max">/ 120 pontos</span>
+                    </div>
+                    <div id="levelBadge" class="level-badge"></div>
+                </div>
+
+                <div class="scores-breakdown">
+                    <h3><i class="fas fa-list-ul"></i> Pontuação por Competência</h3>
+                    <div class="competency-scores">
+                        <div class="competency-item">
+                            <div class="competency-header">
+                                <i class="fas fa-handshake"></i>
+                                <span class="competency-name">Rapport</span>
+                            </div>
+                            <div class="competency-score">
+                                <span id="rapportScore">0</span> / 40
+                                <div class="score-bar">
+                                    <div id="rapportBar" class="score-bar-fill"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="competency-item">
+                            <div class="competency-header">
+                                <i class="fas fa-comments"></i>
+                                <span class="competency-name">Persuasão</span>
+                            </div>
+                            <div class="competency-score">
+                                <span id="persuasionScore">0</span> / 40
+                                <div class="score-bar">
+                                    <div id="persuasionBar" class="score-bar-fill"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="competency-item">
+                            <div class="competency-header">
+                                <i class="fas fa-shield-alt"></i>
+                                <span class="competency-name">Quebra de Objeções</span>
+                            </div>
+                            <div class="competency-score">
+                                <span id="objectionScore">0</span> / 40
+                                <div class="score-bar">
+                                    <div id="objectionBar" class="score-bar-fill"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="interpretation" class="interpretation"></div>
+
+                <div class="email-section">
+                    <div class="email-info">
+                        <i class="fas fa-envelope-open-text"></i>
+                        <div class="email-content">
+                            <h3>Receba seus resultados por e-mail</h3>
+                            <p>Enviaremos um relatório completo da sua avaliação para: <strong id="confirmEmail"></strong></p>
+                        </div>
+                    </div>
+                    <button id="sendEmail" class="btn btn-success btn-email">
+                        <i class="fas fa-paper-plane"></i> Enviar Resultados por E-mail
+                    </button>
+                    <div id="emailStatus" class="email-status" style="display: none;"></div>
+                </div>
+
+                <div class="form-actions">
+                    <button id="restartTest" class="btn btn-secondary">
+                        <i class="fas fa-redo"></i> Refazer Teste
+                    </button>
+                    <button id="printResults" class="btn btn-primary">
+                        <i class="fas fa-print"></i> Imprimir Resultados
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-brand">
+                <img src="https://page.gensparksite.com/v1/base64_upload/4ff0d355235b6f2bcdda9e94733a0e35" alt="Roque Luz Business Consulting" class="footer-logo">
+            </div>
+            <div class="footer-content">
+                <div class="footer-developer">
+                    <h3><i class="fas fa-user-tie"></i> Desenvolvido por</h3>
+                    <p class="developer-name">Roque Luz</p>
+                    <p class="developer-title">Business Consulting</p>
+                </div>
+                <div class="footer-links">
+                    <a href="https://roqueluz.com.br" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-globe"></i> roqueluz.com.br
+                    </a>
+                    <a href="https://instagram.com/roqueluzoficial" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-instagram"></i> @roqueluzoficial
+                    </a>
+                </div>
+                <div class="footer-copyright">
+                    <p><i class="fas fa-copyright"></i> 2025 Roque Luz Business Consulting. Todos os direitos reservados.</p>
+                    <p class="copyright-warning"><i class="fas fa-exclamation-triangle"></i> Cópias proibidas. Conteúdo protegido por direitos autorais.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function(){
+            // Inicializar EmailJS com chave pública
+            emailjs.init("YOUR_PUBLIC_KEY"); // Será substituído após configuração
+        })();
+    </script>
+    <script src="js/script.js"></script>
+</body>
+</html>
